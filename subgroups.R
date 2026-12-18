@@ -1,11 +1,4 @@
 ## =====================================================================
-## 05c_subgroups.R — pre-specified subgroup analyses (exploratory)
-##   Strata are analysed in BOTH cohorts with the same Model-3 adjustment;
-##   interaction P values are from a single model with the exposure x
-##   subgroup product term. Nine subgroups per cohort = 18 interaction
-##   tests, so all of these are reported as exploratory and no subgroup is
-##   presented as a confirmatory finding.
-## =====================================================================
 local({ a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grepl("^--file=", a)]); SCRIPT_DIR <<- if (length(f)) dirname(normalizePath(f[1])) else getwd() })
 source(file.path(SCRIPT_DIR, "00_common.R"))
 
