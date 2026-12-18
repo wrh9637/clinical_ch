@@ -8,14 +8,6 @@ ma <- prep(ma, "sofa_norenal")
 cut_m <- attr(ma, "rar_cut")
 ea <- prep(ea, "sofa", cut = cut_m)
 
-cont_vars <- c("age", "bmi", "rdw", "albumin", "RAR", "wbc", "hemoglobin", "platelet",
-               "creatinine", "bun", "bilirubin", "lactate", "sofa")
-
-bin_vars  <- c("male", "HTN", "DM", "CAD", "CVD", "CKD", "Liver", "Cancer", "AF",
-               "mv_inv", "mv_niv", "vaso", "transfusion", "diuretic", "x_steroid", "rrt_24h",
-               "inhosp28")
-cat_vars  <- c("adm_dx", "icu_type")
-
 table1 <- function(d, tag) {
   out <- list()
   for (v in cont_vars) {
@@ -67,8 +59,7 @@ write.csv(t1, file.path(OUT, "Table1_baseline_by_quartile.csv"), row.names = FAL
 cat("\nn per quartile  MIMIC:", attr(t1_m, "n"), "\n")
 cat("n per quartile  eICU :", attr(t1_e, "n"), "\n")
 print(t1[t1$cohort == "MIMIC-IV", -1], digits = 2)
-
-## cohort-level summary used in the text / abstract
+                                           
 summarise_cohort <- function(d, tag) {
   data.frame(cohort = tag, n = nrow(d), events = sum(d$inhosp28),
              pct = round(100 * mean(d$inhosp28), 1),
