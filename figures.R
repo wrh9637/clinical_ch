@@ -1,14 +1,3 @@
-## =====================================================================
-## 09_figs_v3.R — revised figures (v3)
-##   Figure 1  flow diagram (sequential exclusions, RECORD/STROBE)
-##   Figure 2  cumulative incidence of in-hospital death (competing risk)
-##             with numbers at risk
-##   Figure 3  restricted cubic splines (one source of P values)
-##   Figure 4  subgroup forest plot (explicitly labelled exploratory)
-##   Figure S1 ROC curves (+ 95% CI)
-##   Figure S2 calibration plots (+ Brier, slope, Hosmer-Lemeshow P)
-##   Figure S3 decision curve analysis
-## =====================================================================
 local({ a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grepl("^--file=", a)]); SCRIPT_DIR <<- if (length(f)) dirname(normalizePath(f[1])) else getwd() })
 source(file.path(SCRIPT_DIR, "00_common.R"))
 suppressPackageStartupMessages({
@@ -44,7 +33,7 @@ make_cif <- function(cohort_label, tag_short) {
   p / pn + plot_layout(heights = c(4, 1))
 }
 f2_m <- make_cif("MIMIC-IV", "MIMIC-IV (derivation)")
-f2_e <- make_cif("eICU (MIMIC cut-points)", "eICU (external validation,\nfixed MIMIC cut-points)")
+f2_e <- make_cif("eICU (MIMIC cut-points)", "eICU")
 ggsave(file.path(FIG, "Figure2_cumulative_incidence.png"), f2_m | f2_e,
        width = 9, height = 5.2, dpi = 300)
 
@@ -87,7 +76,7 @@ ggsave(file.path(FIG, "subgroups.png"),
 
 
 cc <- read.csv(file.path(OUT, "calibration_curve_data.csv"))
-cb <- read.csv(file.path(OUT, "Table5d_calibration.csv"))
+cb <- read.csv(file.path(OUT, "calibration.csv"))
 cc$model <- factor(cc$model, levels = c("M3", "M4"), labels = c("Base + RAR", "Base + RDW + albumin"))
 cc$cohort <- factor(cc$cohort, levels = c("MIMIC-IV", "eICU"))
 figs2 <- ggplot(cc, aes(predicted, observed, colour = model)) +
