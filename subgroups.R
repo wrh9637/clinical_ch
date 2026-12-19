@@ -1,4 +1,3 @@
-## =====================================================================
 local({ a <- commandArgs(trailingOnly = FALSE); f <- sub("^--file=", "", a[grepl("^--file=", a)]); SCRIPT_DIR <<- if (length(f)) dirname(normalizePath(f[1])) else getwd() })
 source(file.path(SCRIPT_DIR, "00_common.R"))
 
@@ -21,7 +20,6 @@ sub_analysis <- function(d, tag, cluster = NULL) {
                                           n = nrow(fit$model), events = sum(fit$y),
                                           OR = t$OR, lo = t$lo, hi = t$hi, p = t$p)
   }
-  ## interaction P values (one test per stratifying variable)
   vars <- unique(sapply(sg_defs, function(x) x[[2]]))
   ints <- lapply(vars, function(v) {
     f <- as.formula(paste("inhosp28 ~ rar_z *", v, "+", paste(M3_COVARS, collapse = " + ")))
