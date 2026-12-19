@@ -23,8 +23,6 @@ cont_m <- fit_models(ma, cluster = NULL); cont_m$cohort <- "MIMIC-IV"
 cont_e <- fit_models(ea, cluster = ea$hospitalid); cont_e$cohort <- "eICU"
 cont <- rbind(cont_m, cont_e)[, c("cohort", "model", "n", "OR", "lo", "hi", "p")]
 print(cont, digits = 3)
-
-## eICU: same model with naive (non-clustered) SEs for the response letter
 cont_e_naive <- fit_models(ea, cluster = NULL); cont_e_naive$cohort <- "eICU (naive SE)"
 print(cont_e_naive, digits = 3)
 
@@ -88,10 +86,6 @@ sens[[4]] <- ext(ea, "eICU", cluster = ea$hospitalid)
 
 
 ## ---------------------------------------------------------------------
-write.csv(cont, file.path(OUT, "Table2_continuous_perSD.csv"), row.names = FALSE)
-write.csv(cont_e_naive, file.path(OUT, "TableS_continuous_eICU_naiveSE.csv"), row.names = FALSE)
-write.csv(qall, file.path(OUT, "Table3_quartiles.csv"), row.names = FALSE)
-write.csv(sens_df, file.path(OUT, "Table4_sensitivity.csv"), row.names = FALSE)
 
 saveRDS(list(ma = ma, ea = ea, cut_m = cut_m,
              cont = cont, quart = qall, sens = sens_df))
